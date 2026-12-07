@@ -1,0 +1,103 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-10 11:09+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: accounts/admin.py:20
+msgid "Personal info"
+msgstr ""
+
+#: accounts/admin.py:31
+msgid "Permissions"
+msgstr ""
+
+
+msgid "language_selection"
+msgstr ""
+"ଦୟାକରି ଆପଣଙ୍କର ଭାଷା ଚୟନ କରନ୍ତୁ (Please select your language)\n"
+"        1. ଓଡ଼ିଆ ପାଇଁ *1* ଲେଖନ୍ତୁ\n"
+"        2. Reply *2* for English"
+
+msgid "product_selection"
+msgstr ""
+"ନମସ୍କାର🙏 ମୁଁ *ଆମର ସହାୟକ*, ଏକ AI ଏଜେଣ୍ଟ ଯାହା ଆପଣଙ୍କୁ ଅଭିଯୋଗ ରେଜିଷ୍ଟର କରିବାରେ ଏବଂ ଉପଯୋଗୀ ସୂଚନା ପ୍ରାପ୍ତ କରିବାରେ ସାହାଯ୍ୟ କରିବ।\n\n"
+"ଦୟାକରି ଧ୍ୟାନ ଦିଅନ୍ତୁ, ଆପଣ କେବେ ମଧ୍ୟ *'restart'* ଲେଖି ଆଲୋଚନାକୁ ପୁନରାରମ୍ଭ କରିପାରିବେ।\n\n"
+"ଦୟାକରି ଆପଣଙ୍କର ପ୍ରଡକ୍ଟ ଚୟନ କରନ୍ତୁ\n"
+"        1. ଅଭିଯୋଗ ପାଇଁ *1* ଲେଖନ୍ତୁ\n"
+"        2. ସୂଚନା ପ୍ରଣାଳୀ  ପାଇଁ *2* ଲେଖନ୍ତୁ"
+
+msgid "llm_input_validation_error"
+msgstr "ଦୟାକରି ସଠିକ୍ ଇନ୍ପୁଟ୍ ଦିଅନ୍ତୁ।"
+
+msgid "write_full_name"
+msgstr "ଦୟାକରି ଆପଣଙ୍କର ପୁରା ନାମ ଲେଖନ୍ତୁ। ଯଦି ନାମ ଦେବାକୁ ଚାହାଁନ୍ତି ନାହିଁ, 'NO' ଲେଖନ୍ତୁ।"
+
+msgid "write_address"
+msgstr "ଦୟାକରି ଆପଣଙ୍କର ପତା ଲେଖନ୍ତୁ। ଯଦି ପତା ଦେବାକୁ ଚାହାଁନ୍ତି ନାହିଁ, 'NO' ଲେଖନ୍ତୁ।"
+
+msgid "write_complaint"
+msgstr "ଦୟାକରି ଆପଣଙ୍କର ଅଭିଯୋଗ ସର୍ବାଧିକ 500 ଅକ୍ଷରରେ ଲେଖନ୍ତୁ।"
+
+msgid "complaint_character_limit_exceeded"
+msgstr "ଆପଣଙ୍କ ଅଭିଯୋଗରେ {length} ଅକ୍ଷର ଅଛି। ଆପଣ ସର୍ବାଧିକ 500 ଅକ୍ଷର ଲେଖିପାରିବେ। ଦୟାକରି ଆପଣଙ୍କ ଅଭିଯୋଗକୁ 500 ଅକ୍ଷରରୁ କମ ଅକ୍ଷରରେ ପୁଣି ଥରେ ଲେଖନ୍ତୁ।"
+
+
+msgid "attach_image"
+msgstr "ଯଦି ଆପଣ ଅଭିଯୋଗ ସହିତ ଗୋଟିଏ ଛବି ଲଗେଇବାକୁ ଚାହୁଁଛନ୍ତି, ତେବେ ଛବି ପଠାନ୍ତୁ। ଛବି ଲଗେଇବାକୁ ନ ଚାହିଲେ NO ଲେଖନ୍ତୁ।"
+
+
+msgid "conversation_restarted"
+msgstr "ଆଲୋଚନା ପୁନରାରମ୍ଭ ହେଲା।"
+
+msgid "rag_start"
+msgstr "ମୁଁ ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରିବାକୁ ଖୁସି ହେବି । ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ । ମୁଁ ସରକାରୀ ଯୋଜନା ଏବଂ ସେବାସମୂହ ସମ୍ବନ୍ଧୀୟ ସୂଚନା ପ୍ରଦାନ କରେ ।"
+
+msgid "block_selection_message"
+msgstr "ଆରମ୍ଭ କରିବା ପାଇଁ, ଦୟାକରି ନିମ୍ନୋଲ୍ଲିଖିତ ବିକଳ୍ପମାନଙ୍କୁ ମଧ୍ୟରୁ ଆପଣଙ୍କ Block କିମ୍ବା ULB ଚୟନ କରନ୍ତୁ।"
+
+msgid "gp_selection_message"
+msgstr "ଆପଣ {block_name} ବ୍ଲକ୍ ବାଛିଛନ୍ତି। ଦୟାକରି ତଳେ ଦିଆଯାଇଥିବା ବିକଳ୍ପଗୁଡ଼ିକରୁ ଆପଣଙ୍କ ଗ୍ରାମ ପଞ୍ଚାୟତ/ୱାର୍ଡ ବାଛନ୍ତୁ।\n"
+"{options}"
+
+msgid "village_selection_message"
+msgstr "ଆପଣ {block_name} ବ୍ଲକ୍ ଏବଂ {gp_name} ଗ୍ରାମ ପଞ୍ଚାୟତ ଚୟନ କରିଛନ୍ତି।\n"
+"ଦୟାକରି ଏବେ ନିମ୍ନରୁ ଆପଣଙ୍କର ଗ୍ରାମ ଚୟନ କରନ୍ତୁ:\n"
+"{options}"
+
+msgid "complaint_saved"
+msgstr "ଆପଣଙ୍କ ଅଭିଯୋଗ ସଫଳତାପୂର୍ବକ ରେକର୍ଡ ହୋଇଛି । ଅଭିଯୋଗ ସଂଖ୍ୟା ହେଉଛି {complaint_number} ।"
+"ଏହାକୁ ଏହି ବିଭାଗକୁ ପଠାଯାଇଛି: {department} । "
+"ଏହି ସଂଖ୍ୟା ବ୍ୟବହାର କରି ଆପଣ ଅଭିଯୋଗର ଅଦ୍ୟତନ ସୂଚନା ପାଇପାରିବେ ।"
+
+
+msgid "write_text"
+msgstr "ଦୟାକରି ଗୋଟିଏ ପାଠ ବାର୍ତ୍ତା ଲେଖନ୍ତୁ।"
+
+msgid "feedback_question"
+msgstr "ତୁମେ ଯେଉଁ ପ୍ରଶ୍ନ ଖୋଜୁଥିଲ ତାହାର ଉତ୍ତର ପାଇଲ କି?"
+
+msgid "feedback_yes"
+msgstr "ହଁ"
+
+msgid "feedback_no"
+msgstr "ନା"
+
+msgid "feedback_somewhat"
+msgstr "କିଛି ମାତ୍ରାରେ"
+
+msgid "feedback_thanks"
+msgstr "ଆପଣଙ୍କ ମତାମତ ପାଇଁ ଧନ୍ୟବାଦ! ଆପଣଙ୍କ ପ୍ରତିକ୍ରିୟା ଆମ ସେବା ଉନ୍ନତ କରିବାରେ ସାହାଯ୍ୟ କରେ।"

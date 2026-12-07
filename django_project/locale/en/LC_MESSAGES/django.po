@@ -1,0 +1,104 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-10 11:09+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: accounts/admin.py:20
+msgid "Personal info"
+msgstr ""
+
+#: accounts/admin.py:31
+msgid "Permissions"
+msgstr ""
+
+msgid "language_selection"
+msgstr ""
+"ଦୟାକରି ଆପଣଙ୍କର ଭାଷା ଚୟନ କରନ୍ତୁ (Please select your language)\n"
+"        1. ଓଡ଼ିଆ ପାଇଁ *1* ଲେଖନ୍ତୁ\n"
+"        2. Reply *2* for English"
+
+
+
+msgid "product_selection"
+msgstr ""
+"Namaskar🙏 I am *Aamar Sahayak*, an AI agent which will help you register grievances and seek useful information.\n\n"
+"Please note that you can write *'restart'* anytime to restart the conversation from the beginning.\n\n"
+"Please select your product\n"
+"        1. Reply *1* for Grievance\n"
+"        2. Reply *2* for Information System"
+
+msgid "llm_input_validation_error"
+msgstr "Please provide a valid input."
+
+
+msgid "write_full_name"
+msgstr "Please write your full name. Write NO if you want to skip entering the name."
+
+
+msgid "write_address"
+msgstr "Please write your address. Write NO if you want to skip entering the address."
+
+msgid "write_complaint"
+msgstr "Please write your complaint in a maximum of 500 characters."
+
+msgid "complaint_character_limit_exceeded"
+msgstr "Your complaint has {length} characters. You can write a maximum of 500 characters only. Please write your complaint again in less than 500 characters."
+
+msgid "attach_image"
+msgstr "If you want to attach an image with your complaint, you can send an image. Write NO if you want to skip attaching the image."
+
+msgid "conversation_restarted"
+msgstr "Conversation restarted."
+
+msgid "rag_start"
+msgstr "I will be happy to help you. Please ask your question. I can provide information related to government schemes and services."
+
+msgid "block_selection_message"
+msgstr "Please select your block or ULB from the option below to get started."
+
+msgid "gp_selection_message"
+msgstr "You have selected {block_name} block. Please select your Gram Panchayat/ Ward now from the options below:\n"
+"{options}"
+
+
+msgid "village_selection_message"
+msgstr "You have selected {block_name} block and {gp_name} gram panchayat.\n"
+"Please select your village now from the options below:\n"
+"{options}"
+
+msgid "complaint_saved"
+msgstr "Your complaint has been recorded successfully. Complaint number is {complaint_number}.\n"
+"It has been forwarded to this department: {department}. "
+"You can get updates on your complaint using this number."
+
+msgid "write_text"
+msgstr "Please write a text message."
+
+msgid "feedback_question"
+msgstr "Did you get the answer to the question you were looking for?"
+
+msgid "feedback_yes"
+msgstr "Yes"
+
+msgid "feedback_no"
+msgstr "No"
+
+msgid "feedback_somewhat"
+msgstr "Somewhat"
+
+msgid "feedback_thanks"
+msgstr "Thank you for your feedback! Your response helps us improve our service."

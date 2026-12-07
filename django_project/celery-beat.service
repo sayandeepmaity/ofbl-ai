@@ -1,0 +1,24 @@
+[Unit]
+Description=Celery Beat Scheduler for OFBL AI
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/ofbl-ai/django_project
+
+Environment="DJANGO_SETTINGS_MODULE=django_project.settings"
+
+ExecStart=/opt/ofbl-ai/venv/bin/celery \
+    -A django_project beat \
+    -S django_celery_beat.schedulers:DatabaseScheduler \
+    -l info
+
+Restart=always
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=celery-beat
+
+[Install]
+WantedBy=multi-user.target

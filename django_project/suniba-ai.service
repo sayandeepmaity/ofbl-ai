@@ -1,0 +1,26 @@
+[Unit]
+Description=Gunicorn daemon for OFBL AI
+Before=nginx.service
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/ofbl-ai/django_project
+ExecStart=/opt/ofbl-ai/venv/bin/gunicorn \
+    --workers 3 \
+    --access-logfile - \
+    --error-logfile - \
+    --name ofbl-ai \
+    --bind unix:/run/ofbl-ai/gunicorn.socket \
+    django_project.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+SyslogIdentifier=ofbl-ai
+User=ubuntu
+Group=ubuntu
+StandardOutput=journal
+StandardError=journal
+RuntimeDirectory=ofbl-ai
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target

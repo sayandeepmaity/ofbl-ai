@@ -1,0 +1,23 @@
+[Unit]
+Description=Celery Worker for OFBL AI
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/ofbl-ai/django_project
+
+Environment="DJANGO_SETTINGS_MODULE=django_project.settings"
+
+ExecStart=/opt/ofbl-ai/venv/bin/celery \
+    -A django_project worker \
+    -l info
+
+Restart=always
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=celery-worker
+
+[Install]
+WantedBy=multi-user.target

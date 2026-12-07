@@ -1,0 +1,37 @@
+venv/
+.idea/
+.claude/
+**/__pycache__/
+*.pyc
+db.sqlite3
+db.sqlite3-journal
+django_project/media/
+django_project/static/
+
+*.log
+celerybeat-schedule
+
+# Environment files and credentials
+*.env
+.env.*
+django_project/.env
+django_project/**/.env*
+!.env.example
+django_project/gcp*.json
+*.pem
+*.key
+
+# Vector / local search storage
+django_project/chroma_db/
+django_project/qdrant_storage/
+django_project/rag_fts_search.db
+django_project/rag_fts_search.db*
+
+.vscode/
+
+# Django translations
+*.mo
+
+# Frontend build output
+ui/web/suniba-ai/dist/
+ui/web/suniba-ai/node_modules/
