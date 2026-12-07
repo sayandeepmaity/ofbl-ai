@@ -5,9 +5,9 @@ import os
 from celery import Celery
 
 # set default Django settings
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "django_project.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "ofbl_ai.settings")
 
-app = Celery("django_project")
+app = Celery("ofbl_ai")
 
 # Load config from Django settings with CELERY_ prefix
 app.config_from_object("django.conf:settings", namespace="CELERY")

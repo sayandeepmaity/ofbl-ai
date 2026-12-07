@@ -8,10 +8,10 @@ User=ubuntu
 Group=ubuntu
 WorkingDirectory=/opt/ofbl-ai/django_project
 
-Environment="DJANGO_SETTINGS_MODULE=django_project.settings"
+Environment="DJANGO_SETTINGS_MODULE=ofbl_ai.settings"
 
 ExecStart=/opt/ofbl-ai/venv/bin/celery \
-    -A django_project beat \
+    -A ofbl_ai beat \
     -S django_celery_beat.schedulers:DatabaseScheduler \
     -l info
 

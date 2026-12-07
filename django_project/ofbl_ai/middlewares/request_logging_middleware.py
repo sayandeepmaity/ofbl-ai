@@ -4,7 +4,7 @@ from django.core.cache import cache
 from django.utils.timezone import now
 from django.conf import settings
 import api.helpers.exceptions
-import django_project.utils
+import ofbl_ai.utils
 
 WATCHED_VIEW_NAME = "route_mobile_whatsapp_webhook"
 COUNT_KEY = "whatsapp_webhook_count"
@@ -30,7 +30,7 @@ class RequestMonitoringMiddleware:
             response = self.get_response(request)
         except Exception as e:
             api.helpers.exceptions.log_exception(e)
-            django_project.utils.send_ntfy(
+            ofbl_ai.utils.send_ntfy(
                 settings.ALERTS.NTFY_TOPIC_NAME,
                 f"{settings.ALERTS.TITLE_PREFIX} | Django Internal Error",
                 f"View: {getattr(request.resolver_match, 'view_name', None)}\n\n"
@@ -61,7 +61,7 @@ class RequestMonitoringMiddleware:
             last_notify = cache.get(LAST_NOTIFY_KEY)
 
             if last_notify != current_hour:
-                django_project.utils.send_ntfy(
+                ofbl_ai.utils.send_ntfy(
                     settings.ALERTS.NTFY_TOPIC_NAME,
                     f"{settings.ALERTS.TITLE_PREFIX} | WhatsApp Webhook Traffic",
                     f"Requests in the last hour: {count}",
@@ -70,7 +70,7 @@ class RequestMonitoringMiddleware:
 
         # ---------- 5xx detection ----------
         if response.status_code >= 500:
-            django_project.utils.send_ntfy(
+            ofbl_ai.utils.send_ntfy(
                 settings.ALERTS.NTFY_TOPIC_NAME,
                 f"{settings.ALERTS.TITLE_PREFIX} | Django 5xx Error",
                 f"View: {view_name}\nStatus: {response.status_code}",

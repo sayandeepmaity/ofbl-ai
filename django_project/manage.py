@@ -7,7 +7,7 @@ import sys
 def main():
     """Run administrative tasks."""
     # we don't set default env value. It must be set manually.
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "django_project.settings")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "ofbl_ai.settings")
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

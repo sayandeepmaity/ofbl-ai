@@ -1,3 +1,5 @@
+name: ofbl-ai
+
 services:
   qdrant:
     image: qdrant/qdrant:latest
@@ -19,4 +21,8 @@ services:
 
 volumes:
   qdrant_storage:
+    external: true
+    name: suniba-ai_qdrant_storage
   mongo_data:
+    external: true
+    name: suniba-ai_mongo_data

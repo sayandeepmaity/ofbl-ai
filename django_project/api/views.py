@@ -56,7 +56,7 @@ from .rag_background.qdrant_manager import QdrantService
 from .utils import get_language_name_from_code
 from django.shortcuts import redirect
 import api.helpers.translation
-import django_project.utils
+import ofbl_ai.utils
 from django.utils import timezone
 from api.helpers import cache_with_mongo
 
@@ -217,7 +217,7 @@ def log_exceptions(view_func):
         except Exception as e:
             logging.exception(e)
             api.helpers.exceptions.log_exception(e)
-            django_project.utils.send_ntfy(
+            ofbl_ai.utils.send_ntfy(
                 settings.ALERTS.NTFY_TOPIC_NAME,
                 f"{settings.ALERTS.TITLE_PREFIX} | Django Internal Error",
                 f"{type(e).__name__}: {str(e)}",

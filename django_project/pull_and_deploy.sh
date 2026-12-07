@@ -9,7 +9,7 @@ pip install -r django_project/requirements.txt
 cd django_project
 python manage.py migrate
 django-admin compilemessages
-sudo systemctl reload ofbl-ai || sudo systemctl reload suniba-ai
+sudo systemctl reload ofbl-ai
 python manage.py collectstatic --noinput
 sudo systemctl restart celery-worker
 sudo systemctl restart celery-beat

@@ -35,7 +35,7 @@ msgstr ""
 
 msgid "product_selection"
 msgstr ""
-"Namaskar🙏 I am *Aamar Sahayak*, an AI agent which will help you register grievances and seek useful information.\n\n"
+"Namaskar🙏 I am *OFBL AI*, an AI agent which will help you register grievances and seek useful information.\n\n"
 "Please note that you can write *'restart'* anytime to restart the conversation from the beginning.\n\n"
 "Please select your product\n"
 "        1. Reply *1* for Grievance\n"

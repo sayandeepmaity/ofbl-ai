@@ -34,7 +34,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django_guid.middleware.guid_middleware",
-    "django_project.middlewares.request_logging_middleware.RequestMonitoringMiddleware",
+    "ofbl_ai.middlewares.request_logging_middleware.RequestMonitoringMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -45,7 +45,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "django_project.urls"
+ROOT_URLCONF = "ofbl_ai.urls"
 
 TEMPLATES = [
     {
@@ -64,7 +64,7 @@ TEMPLATES = [
 
 # todo: configure CORS_ALLOWED_ORIGINS in production via .env
 
-WSGI_APPLICATION = "django_project.wsgi.application"
+WSGI_APPLICATION = "ofbl_ai.wsgi.application"
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

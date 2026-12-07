@@ -11,7 +11,7 @@ ExecStart=/opt/ofbl-ai/venv/bin/gunicorn \
     --error-logfile - \
     --name ofbl-ai \
     --bind unix:/run/ofbl-ai/gunicorn.socket \
-    django_project.wsgi:application
+    ofbl_ai.wsgi:application
 ExecReload=/bin/kill -s HUP $MAINPID
 Restart=always
 SyslogIdentifier=ofbl-ai

@@ -33,5 +33,5 @@ django_project/rag_fts_search.db*
 *.mo
 
 # Frontend build output
-ui/web/suniba-ai/dist/
-ui/web/suniba-ai/node_modules/
+ui/web/ofbl-ai/dist/
+ui/web/ofbl-ai/node_modules/

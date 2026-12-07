@@ -1,14 +1,16 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance when working with this repository.
 
 ## Project Overview
 
-**Aamar Sahayak (Suniba AI)** - Django REST API backend for a WhatsApp-based complaint management system for Odisha government services. Users file complaints via WhatsApp, the system uses AI (LLM + RAG) to classify and route them.
+**OFBL AI — Ordnance Factory Badmal AI Platform** (`git@github.com:sayandeepmaity/ofbl-ai.git`).
+
+This repository currently retains the baseline Django REST API, Celery, Qdrant RAG, MongoDB, AWS S3, and React frontend architecture (originally forked and migrated cleanly for independent development under Ordnance Factory Badmal, target deployment directory `/opt/ofbl-ai`).
 
 ## Common Commands
 
-All commands run from `/django_project/`:
+All Django commands run from `ofbl-ai/django_project/`:
 
 ```bash
 # Development server
@@ -27,16 +29,24 @@ python manage.py migrate
 python manage.py makemigrations
 
 # Compile i18n messages
-django-admin compilemessages
+python manage.py compilemessages
 
 # Collect static files
 python manage.py collectstatic --noinput
 
 # Start Celery worker (separate terminal)
-celery -A django_project worker -l info
+celery -A ofbl_ai worker -l info
 
 # Start Celery beat scheduler (separate terminal)
-celery -A django_project beat -S django_celery_beat.schedulers:DatabaseScheduler
+celery -A ofbl_ai beat -S django_celery_beat.schedulers:DatabaseScheduler
+```
+
+Frontend commands run from `ofbl-ai/ui/web/ofbl-ai/`:
+
+```bash
+npm run dev
+npm run lint
+npm run build
 ```
 
 ## Architecture
@@ -44,71 +54,51 @@ celery -A django_project beat -S django_celery_beat.schedulers:DatabaseScheduler
 ### Core Stack
 - **Django 5.2.6** + Django REST Framework + SimpleJWT auth
 - **Celery** with Redis broker for async tasks
-- **Qdrant** (localhost:6333) for vector search
-- **MongoDB** for conversation logs and embedding cache
-- **OpenAI** (GPT-4o, text-embedding-ada-002) for LLM/embeddings
-- **S3** for file storage via django-storages
+- **Qdrant** (`QDRANT_URL`, default `http://localhost:6333`) for vector search
+- **MongoDB** (`MONGO_URI`, `MONGO_DB_NAME`) for conversation logs and embedding/OCR/translation caches
+- **OpenAI** (`LLM_MODEL`, `EMBEDDING_MODEL`) for LLM and embeddings
+- **AWS S3** for file storage via `django-storages`
 
-### Key Apps
-- `api/` - Main application with models, views, and webhooks
-- `accounts/` - Custom User model with phone/designation fields
-- `django_project/` - Settings, Celery config, middleware
-
-### Key Models
-- `Complaint` - User complaints with location hierarchy (Block→GP→Village) and department classification
-- `RAGInputFile` - Document pipeline tracking with status workflow (FILE_RECEIVED→SCHEDULED_FOR_EMBEDDING→INDEXING_COMPLETED)
-- `MediaItem` - User-uploaded images linked to complaints
-- `ExceptionLog` - Error tracking
+### Key Modules
+- `django_project/ofbl_ai/` — Settings, URLs, WSGI/ASGI, Celery app, middleware, ntfy utilities
+- `django_project/api/` — Models, views, webhooks, permissions, RAG pipeline
+- `django_project/accounts/` — Custom `User`, `Role`, and `UserRole` models
+- `ui/web/ofbl-ai/` — React + Vite + Tailwind frontend
 
 ### RAG Pipeline (`api/rag_background/`)
-Files flow: Google Drive → S3 → OCR/extraction → chunking → translation → embedding → Qdrant indexing
+Files flow: Google Drive → S3 → PyMuPDF/Tesseract OCR extraction → chunking → OpenAI translation → embedding → Qdrant indexing
 
 Key files:
-- `tasks.py` - Celery tasks for document processing
-- `steps.py` - Pipeline steps (chunk, embed, index)
-- `qdrant_manager.py` - Vector DB singleton client
-- `google_drive_manager.py` - Drive file connector
+- `tasks.py` — Celery tasks (`connector`, `chunking_and_embedding`)
+- `steps.py` — Pipeline steps (download, extract, chunk, embed, index)
+- `qdrant_manager.py` — Vector DB singleton client
+- `google_drive_manager.py` — Drive file connector
 
 ### WhatsApp Integration
-- Webhooks at `/api/whatsapp/webhook/` (Twilio) and `/api/route_mobile/whatsapp/webhook/`
+- Webhooks at `/api/whatsapp/webhook/` (Twilio) and `/api/route_mobile/whatsapp/webhook/` (Route Mobile)
 - Route Mobile helper in `api/helpers/route_mobile_helper.py`
-- Conversations logged to MongoDB
-
-### Language Support
-- English (en) and Odia (or), default Odia
-- Translation via OpenAI (primary) or Google Translate (fallback)
-- Detection via fast-langdetect with Odia override
+- Local testing simulator in `api/temp_chat_routemobile_v2.py` (port `9999`)
 
 ## Code Conventions
 
-- **Formatting**: Black (line-length 88, Python 3.11 target)
+- **Formatting**: Black (line-length 88, Python 3.11+ target)
 - **Pre-commit**: Black hook on commit
-- **Logging**: Python logging + loguru, correlation IDs via django-guid
-- **Decorators**: `@singleton_task` prevents duplicate Celery tasks, `@log_exceptions` for error capture
+- **Logging**: Python logging + `django-guid` correlation IDs (`EscapeNewlinesFilter`)
+- **Decorators**: `@singleton_task` prevents duplicate Celery tasks; `@log_exceptions` captures errors to `ExceptionLog`
 
 ## External Services Required
 
-- **Redis** - Cache and Celery broker (localhost:6379)
-- **Qdrant** - Vector database (localhost:6333)
-- **MongoDB** - Conversation/cache storage
-- **OpenAI API** - LLM and embeddings
-- **AWS S3** - File storage
+- **Redis** — Cache (`db=1`) and Celery broker/chat state (`db=0`)
+- **Qdrant** — Vector database (`docker compose up -d`)
+- **MongoDB** — Conversation/cache storage (`docker compose up -d`)
+- **OpenAI API** — LLM and embeddings
+- **AWS S3** — Document and media storage
 
 ## Deployment
 
-Production uses systemd services:
-- `suniba-ai.service` - Gunicorn (3 workers, Unix socket)
-- `celery-worker.service` - Task worker
-- `celery-beat.service` - Scheduler
+Production uses systemd services pointing to `/opt/ofbl-ai`:
+- `ofbl-ai.service` — Gunicorn (3 workers, `/run/ofbl-ai/gunicorn.socket`, `ofbl_ai.wsgi:application`)
+- `celery-worker.service` — Task worker (`celery -A ofbl_ai worker`)
+- `celery-beat.service` — Scheduler (`celery -A ofbl_ai beat -S django_celery_beat.schedulers:DatabaseScheduler`)
 
-Deploy script: `pull_and_deploy.sh` (git pull → pip install → migrate → reload services)
-
-## Key Resources
-
-- `api/resources/block-gp-village.json` - Geographic hierarchy data
-- `api/resources/departments_list.txt` - Government departments
-- `api/resources/llm_prompts/` - System prompts for LLM
-
-
-## More information 
-- Use username "claude" and password "claude" to login into the backend.
+Deploy script: `django_project/pull_and_deploy.sh` (`git pull` → `pip install` → `migrate` → `compilemessages` → `reload ofbl-ai` → `collectstatic` → `restart celery-worker celery-beat`).

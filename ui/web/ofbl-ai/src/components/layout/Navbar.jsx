@@ -42,7 +42,7 @@ export default function Navbar({ onMenuClick }) {
             </button>
             <div className="flex flex-shrink-0 items-center">
               <Link to="/complaints" className="text-xl font-bold text-primary-600">
-                Aamar Sahayak
+                OFBL AI
               </Link>
             </div>
             <div className="hidden lg:ml-6 lg:flex lg:space-x-8">
